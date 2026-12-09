@@ -5,11 +5,6 @@ Quickstart
 Loading and accessing data
 ==========================
 
-.. testsetup:: *
-    >>> import sys
-    >>> reload(sys)
-    >>> sys.setdefaultencoding('utf8')
-
 To work with weather satellite data you must create a
 :class:`~satpy.scene.Scene` object. Satpy does not currently provide an
 interface to download satellite data, it assumes that the data is on a
@@ -26,7 +21,7 @@ To load data from the files use the :meth:`Scene.load <satpy.scene.Scene.load>`
 method. Printing the Scene object will list each of the
 :class:`xarray.DataArray` objects currently loaded:
 
-    >>> global_scene.load(['0.8', '1.6', '10.8'])
+    >>> global_scene.load([0.8, 1.6, 10.8])
     >>> print(global_scene)
     <xarray.DataArray 'reshape-d66223a8e05819b890c4535bc7e74356' (y: 3712, x: 3712)>
     dask.array<shape=(3712, 3712), dtype=float32, chunksize=(464, 3712)>

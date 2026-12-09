@@ -222,7 +222,7 @@ class DependencyTree(Tree):
         Args:
             dataset_keys (set): Strings, DataIDs, DataQuerys to find dependencies for
             query (DataQuery): Additional filter parameters. See
-                              `satpy.readers.get_key` for more details.
+                              :func:`satpy.dataset.data_dict.get_key` for more details.
 
         Returns:
             (Node, set): Root node of the dependency tree and a set of unknown datasets
@@ -255,7 +255,7 @@ class DependencyTree(Tree):
                                                          and find any additional
                                                          dependencies for.
             query (DataQuery): Additional filter parameters. See
-                               `satpy.readers.get_key` for more details.
+                               :func:`satpy.dataset.data_dict.get_key` for more details.
 
         """
         # 0 check if the *exact* dataset is already loaded

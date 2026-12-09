@@ -55,7 +55,7 @@ to generate a Natural Color RGB composite over the European area.
     # you can access the values of a dataset as a Numpy array with
     vis_04_values = scn['vis_04'].values
 
-    # resample the scene to a specified area (e.g. "eurol1" for Europe in 1km resolution)
+    # resample the scene to a specified area (e.g. "eurol" for Europe in 3km resolution)
     scn_resampled = scn.resample("eurol", resampler='nearest', radius_of_influence=5000)
 
     # save the resampled dataset/composite to disk

@@ -67,7 +67,7 @@ Stacking scenes
 
 The code below uses the :meth:`MultiScene.blend <satpy.multiscene._multiscene.MultiScene.blend>` method of
 the ``MultiScene`` object to stack two separate orbits from a VIIRS sensor. By
-default the ``blend`` method will use the :func:`satpy.multiscene.stack <satpy.multiscene.blend_funcs.stack>`
+default the ``blend`` method will use the :func:`~satpy.multiscene.blend_funcs.stack`
 function which uses the first dataset as the base of the image and then
 iteratively overlays the remaining datasets on top.
 
@@ -101,8 +101,8 @@ frequent.
 This weighted blending can be accomplished via the use of the builtin
 :func:`~functools.partial` function (see `Partial
 <https://docs.python.org/3/library/functools.html#partial-objects>`_) and the
-default :func:`satpy.multiscene.stack <satpy.multiscene.blend_funcs.stack>` function. The
-:func:`satpy.multiscene.stack <satpy.multiscene.blend_funcs.stack>` function can take the optional argument
+default :func:`~satpy.multiscene.blend_funcs.stack` function. The
+:func:`~satpy.multiscene.blend_funcs.stack` function can take the optional argument
 `weights` (`None` on default) which should be a sequence (of length equal to
 the number of scenes being blended) of arrays with pixel weights.
 
@@ -113,6 +113,7 @@ when the satellite zenith angle is small.
 
     >>> from satpy import Scene, MultiScene,  DataQuery
     >>> from functools import partial
+    >>> from glob import glob
     >>> from satpy.multiscene.blend_funcs import stack
     >>> from satpy.area import get_area_def
     >>> areaid = get_area_def("myarea")
@@ -127,7 +128,7 @@ when the satellite zenith angle is small.
     >>> weights = [1./geo_satz, 1./n18_satz]
     >>> stack_with_weights = partial(stack, weights=weights)
     >>> blended = resampled.blend(blend_function=stack_with_weights)
-    >>> blended_scene.save_dataset('CTY_group', filename='./blended_stack_weighted_geo_polar.nc')
+    >>> blended.save_dataset('CTY_group', filename='./blended_stack_weighted_geo_polar.nc')
 
 
 
@@ -144,13 +145,13 @@ roughly the same time. First, create scenes and load datasets individually:
 
     >>> from satpy import Scene
     >>> from glob import glob
-    >>> h8_scene = satpy.Scene(filenames=glob('/data/HS_H08_20200101_1200*'),
+    >>> h8_scene = Scene(      filenames=glob('/data/HS_H08_20200101_1200*'),
     ...                        reader='ahi_hsd')
     >>> h8_scene.load(['B13'])
-    >>> g16_scene = satpy.Scene(filenames=glob('/data/OR_ABI*s20200011200*.nc'),
+    >>> g16_scene = Scene(      filenames=glob('/data/OR_ABI*s20200011200*.nc'),
     ...                         reader='abi_l1b')
     >>> g16_scene.load(['C13'])
-    >>> met10_scene = satpy.Scene(filenames=glob('/data/H-000-MSG4*-202001011200-__'),
+    >>> met10_scene = Scene(      filenames=glob('/data/H-000-MSG4*-202001011200-__'),
     ...                           reader='seviri_l1b_hrit')
     >>> met10_scene.load(['IR_108'])
 
@@ -175,7 +176,7 @@ Timeseries
 **********
 
 Using the :meth:`MultiScene.blend <satpy.multiscene._multiscene.MultiScene.blend>` method with the
-:func:`satpy.multiscene.timeseries <satpy.multiscene.blend_funcs.timeseries>` function will combine
+:func:`~satpy.multiscene.blend_funcs.timeseries` function will combine
 multiple scenes from different time slots by time. A single `Scene` with each
 dataset/channel extended by the time dimension will be returned. If used
 together with the :meth:`~satpy.scene.Scene.to_geoviews` method, creation of
@@ -305,7 +306,7 @@ both readers:
     ...        glob.glob(glm_dir + "OR_GLM-L2-GLMC-M3_G16_s202010418*.nc") +
     ...        glob.glob(abi_dir + "C*/OR_ABI-L1b-RadC-M6C*_G16_s202010418*_e*_c*.nc"),
     ...        reader=["glm_l2", "abi_l1b"],
-    ...        ensure_all_readers=True,
+    ...        missing="skip",
     ...        group_keys=["start_time"],
     ...        time_threshold=30)
     >>> ms.load(["C14_flash_extent_density"])

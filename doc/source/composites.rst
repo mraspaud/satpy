@@ -224,7 +224,7 @@ provides only a day product with night portion masked-out::
 
     >>> from satpy.composites.fill import DayNightCompositor
     >>> compositor = DayNightCompositor("dnc", lim_low=85., lim_high=88., day_night="day_only")
-    >>> composite = compositor([local_scene['true_color'])
+    >>> composite = compositor([local_scene['true_color']])
 
 By default, the image under `day_only` or `night_only` flag will come out
 with an alpha band to display its transparency. It could be changed by
@@ -236,7 +236,7 @@ transition with night portion blacked-out instead of transparent::
 
     >>> from satpy.composites.fill import DayNightCompositor
     >>> compositor = DayNightCompositor("dnc", lim_low=85., lim_high=88., day_night="day_only", include_alpha=False)
-    >>> composite = compositor([local_scene['true_color'])
+    >>> composite = compositor([local_scene['true_color']])
 
 RealisticColors
 ---------------
@@ -340,7 +340,7 @@ BackgroundCompositor
 
     >>> from satpy import Scene
     >>> from satpy.composites.fill import BackgroundCompositor
-    >>> compositor = BackgroundCompositor()
+    >>> compositor = BackgroundCompositor("clouds_with_background")
     >>> clouds = local_scene['ir_cloud_day']
     >>> background = local_scene['overview']
     >>> composite = compositor([clouds, background])
@@ -360,8 +360,10 @@ Hence, `lut` must have a length that is greater than the maximum value in `data`
 Below is an example on how to create a binary clear-sky/cloud mask from a pseodu cloud type product with six
 categories representing clear sky (cat1/cat5), cloudy features (cat2-cat4) and missing/undefined data (cat0)::
 
+    >>> import numpy as np
+    >>> from satpy.composites.lookup import CategoricalDataCompositor
     >>> cloud_type = local_scene['cloud_type']  # 0 - cat0, 1 - cat1, 2 - cat2, 3 - cat3, 4 - cat4, 5 - cat5,
-    # categories: 0    1  2  3  4  5
+    >>> # categories: 0    1  2  3  4  5
     >>> lut = [np.nan, 0, 1, 1, 1, 0]
     >>> compositor = CategoricalDataCompositor('binary_cloud_mask', lut=lut)
     >>> composite = compositor([cloud_type])  # 0 - cat1/cat5, 1 - cat2/cat3/cat4, nan - cat0

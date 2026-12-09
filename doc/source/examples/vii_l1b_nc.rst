@@ -17,7 +17,7 @@ Satpy to read a channel and resample and save the image over the European area.
     from satpy.scene import Scene
 
     # find the file/files to be read
-    filenames = glob.glob('/path/to/VII/data/W_xx-eumetsat-darmstadt,SAT,SGA1-VII-1B-RAD_C_EUMT_20191007055100*')
+    filenames = glob.glob('/path/to/VII/data/W_XX-EUMETSAT-Darmstadt,SAT,SGA1-VII-1B-RAD_C_EUMT_20191007055100*')
 
     # create a VII scene from the selected granule(s)
     scn = Scene(filenames=filenames, reader='metimage_l1b_nc')
@@ -29,7 +29,7 @@ Satpy to read a channel and resample and save the image over the European area.
     # NOTE: only radiances are supported for test data
     scn.load(["vii_668"], calibration="radiance")
 
-    # resample the scene to a specified area (e.g. "eurol1" for Europe in 1km resolution)
+    # resample the scene to a specified area (e.g. "eurol" for Europe in 3km resolution)
     eur = scn.resample("eurol", resampler='nearest', radius_of_influence=5000)
 
     # save the resampled data to disk

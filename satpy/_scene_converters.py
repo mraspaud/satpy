@@ -193,7 +193,7 @@ def to_xarray(scn,
         epoch (str, Optional): Reference time for encoding the time coordinates
             (if available). Format example: "seconds since 1970-01-01 00:00:00".
             If None, the default reference time is retrieved using
-            "from satpy.cf_writer import EPOCH".
+            "from satpy.cf.coords import EPOCH".
         flatten_attrs (bool, Optional): If True, flatten dict-type attributes.
         exclude_attrs (list, Optional): List of xr.DataArray attribute names to
             be excluded.

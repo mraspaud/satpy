@@ -321,8 +321,8 @@ class CFWriter(Writer):
                 Prepend dataset name with this if starting with a digit.
         """
         from satpy.cf.data_array import make_cf_data_array
-        warnings.warn("CFWriter.da2cf is deprecated."
-                      "Use satpy.cf.dataarray.make_cf_data_array instead.",
+        warnings.warn("CFWriter.da2cf is deprecated. "
+                      "Use satpy.cf.data_array.make_cf_data_array instead.",
                       DeprecationWarning, stacklevel=3)
         return make_cf_data_array(dataarray=dataarray,
                                   epoch=epoch,

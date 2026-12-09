@@ -9,7 +9,7 @@ reader:
   sensors: [seviri]
   reader: !!python/name:satpy.readers.core.yaml_reader.GEOFlippableFileYAMLReader
 
-  group_keys: ["end_time", "satid"] # file pattern keys to sort files by with 'satpy.utils.group_files'
+  group_keys: ["end_time", "satid"] # file pattern keys to sort files by with 'satpy.readers.core.grouping.group_files'
 
 file_types:
   native_msg:

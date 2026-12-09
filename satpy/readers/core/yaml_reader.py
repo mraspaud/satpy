@@ -258,7 +258,7 @@ class AbstractYAMLReader(metaclass=ABCMeta):
     def get_dataset_key(self, key, **kwargs):
         """Get the fully qualified `DataID` matching `key`.
 
-        See `satpy.readers.get_key` for more information about kwargs.
+        See :func:`satpy.dataset.data_dict.get_key` for more information about kwargs.
 
         """
         return get_key(key, self.all_ids.keys(), **kwargs)

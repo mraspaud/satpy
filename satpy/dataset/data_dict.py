@@ -21,7 +21,7 @@ class TooManyResults(KeyError):
 def get_best_dataset_key(key, choices):
     """Choose the "best" `DataID` from `choices` based on `key`.
 
-    To see how the keys are sorted, refer to `:meth:satpy.datasets.DataQuery.sort_dataids`.
+    To see how the keys are sorted, refer to :meth:`satpy.dataset.dataid.DataQuery.sort_dataids`.
 
     This function assumes `choices` has already been filtered to only
     include datasets that match the provided `key`.

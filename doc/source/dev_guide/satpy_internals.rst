@@ -14,7 +14,7 @@ in. This way, the highest, most calibrated data arrays is often returned.
 However, in some cases, we need more control over the loading of the data arrays. The way to accomplish this is to load
 data arrays using queries, eg::
 
-  scn.load([DataQuery(name='channel1', resolution=400)]
+  scn.load([DataQuery(name='channel1', resolution=400)])
 
 Here a data array with name `channel1` and of resolution `400` will be loaded if available.
 
@@ -22,11 +22,11 @@ Note that None is not a valid value, and keys having a value set to None will si
 
 If one wants to use wildcards to query data, just provide `'*'`, eg::
 
-  scn.load([DataQuery(name='channel1', resolution=400, calibration='*')]
+  scn.load([DataQuery(name='channel1', resolution=400, calibration='*')])
 
 Alternatively, one can provide a list as parameter to query data, like this::
 
-  scn.load([DataQuery(name='channel1', resolution=[400, 800])]
+  scn.load([DataQuery(name='channel1', resolution=[400, 800])])
 
 
 
