@@ -8,6 +8,7 @@ import xarray as xr
 from satpy.enhancements.contrast import cira_stretch
 from satpy.enhancements.enhancer import Enhancer, get_enhanced_image
 
+POLAR_SENSORS = ["viirs", "metimage", "modis", "olci", "mersi-1", "mersi-2", "mersi-3", "sgli", "virr"]
 GEOSTATIONARY_SENSORS = ["fci", "abi", "ahi", "ami", "seviri", "agri"]
 
 # enhanced values for reflectances of 1%, 2.23%, 3% and 100%
@@ -52,7 +53,7 @@ true_color_default:
     np.testing.assert_allclose(img.data.sel(bands="R").values, STRETCHED_FROM_ONE_PERCENT, atol=1e-5)
 
 
-@pytest.mark.parametrize("sensor", ["viirs", "metimage"])
+@pytest.mark.parametrize("sensor", POLAR_SENSORS)
 def test_polar_true_color_uses_a_floor_of_one_percent(sensor):
     """Test that the true color of the polar imagers is stretched from 1% reflectance."""
     assert _find_cira_stretch_kwargs(sensor) == {"floor": 0.01}
@@ -90,15 +91,19 @@ def test_geostationary_true_color_keeps_the_default_floor_after_a_polar_one():
     ("viirs", "true_color_lowres_surf"),
     ("viirs", "true_color_raw"),
     ("metimage", "true_color_uncorrected"),
+    ("modis", "true_color_thin"),
+    ("olci", "true_color_land"),
+    ("mersi-2", "true_color_raw"),
 ])
 def test_polar_true_color_variants_use_a_floor_of_one_percent(sensor, name):
     """Test that the variants of the true color are stretched as the true color."""
     assert _find_cira_stretch_kwargs(sensor, name=name) == {"floor": 0.01}
 
 
-def test_viirs_true_color_crefl_keeps_its_own_enhancement():
+@pytest.mark.parametrize("sensor", ["viirs", "modis"])
+def test_true_color_crefl_keeps_its_own_enhancement(sensor):
     """Test that the crefl true color, matched by name, is not stretched with the cira stretch."""
-    operations = _find_true_color_operations("viirs", name="true_color_crefl")
+    operations = _find_true_color_operations(sensor, name="true_color_crefl")
 
     assert cira_stretch not in [operation["method"] for operation in operations]
 
