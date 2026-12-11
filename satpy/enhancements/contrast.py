@@ -114,20 +114,52 @@ def _piecewise_linear(band_data, xp, fp):
     return interp_data
 
 
-def cira_stretch(img, **kwargs):
+CIRA_STRETCH_DEFAULT_FLOOR = 0.0223
+
+
+def cira_stretch(img, floor=CIRA_STRETCH_DEFAULT_FLOOR, **kwargs):  # noqa: D417
     """Logarithmic stretch adapted to human vision.
 
     Applicable only for visible channels.
+
+    The logarithm of the reflectance is scaled linearly, such that ``floor``
+    is mapped to 0. Reflectances below the floor get negative values, that are
+    clipped when the image is finalized.
+
+    Args:
+        img: The image to stretch, with reflectances in %.
+        floor: The reflectance to map to 0 (black), as a fraction between 0
+            and 1 (excluded). Defaults to 0.0223, ie 2.23% reflectance.
+            Lowering it brightens the dark surfaces (eg vegetation and sea).
+            The output for 100% reflectance (about 0.83) does not depend on
+            the floor, so that the bright clouds and snow are barely changed.
+
+    To use a floor of 1% reflectance in a YAML configuration file:
+
+    .. code-block:: yaml
+
+        true_color_dark_surfaces:
+          sensor: viirs
+          standard_name: true_color
+          operations:
+            - name: cira_stretch
+              method: !!python/name:satpy.enhancements.contrast.cira_stretch
+              kwargs: {floor: 0.01}
+
     """
+    if not 0 < floor < 1:
+        raise ValueError(f"The floor of the cira stretch has to be a reflectance fraction in ]0, 1[, got {floor}.")
     LOG.debug("Applying the cira-stretch")
-    return _cira_stretch(img.data)
+    return _cira_stretch(img.data, floor=floor)
 
 
 @exclude_alpha
-def _cira_stretch(band_data):
+def _cira_stretch(band_data, floor=CIRA_STRETCH_DEFAULT_FLOOR):
     dtype = band_data.dtype
-    log_root = np.log10(0.0223, dtype=dtype)
-    denom = (1.0 - log_root) * 0.75
+    log_root = np.log10(floor, dtype=dtype)
+    default_log_root = np.log10(CIRA_STRETCH_DEFAULT_FLOOR, dtype=dtype)
+    # the denominator is scaled with the floor to keep the output for 100% reflectance
+    denom = (1.0 - default_log_root) * 0.75 * (log_root / default_log_root)
     band_data *= 0.01
     band_data = band_data.clip(np.finfo(float).eps)
     band_data = np.log10(band_data, dtype=dtype)
