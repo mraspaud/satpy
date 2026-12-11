@@ -1,4 +1,14 @@
 enhancements:
+  true_color_polar:
+    # Stretch from 1% reflectance instead of the default 2.23%: the dark land and
+    # sea surfaces of the polar scenes are otherwise crushed to black.
+    sensor: mersi-2
+    standard_name: true_color
+    operations:
+      - name: cira_stretch
+        method: !!python/name:satpy.enhancements.contrast.cira_stretch
+        kwargs: {floor: 0.01}
+
   default:
     operations:
     - name: stretch
