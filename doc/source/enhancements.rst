@@ -392,6 +392,32 @@ cira_stretch
 
 Logarithmic stretch based on a cira recipe.
 
+The logarithm of the reflectance is scaled linearly between a floor, mapped to
+0, and 100 % reflectance, mapped to about 0.83. The ``floor`` keyword argument
+sets the floor as a reflectance fraction. It defaults to 0.0223 (2.23 %
+reflectance), and lowering it brightens the dark surfaces without changing
+the output for 100 % reflectance.
+
+The builtin true color composites of the polar-orbiting imagers (VIIRS,
+METimage, MODIS, OLCI, MERSI-1/2/3, SGLI and VIRR) use a floor of 1 %
+reflectance, as their dark vegetated land and sea surfaces are otherwise
+nearly black. The other true color composites, eg from the geostationary
+imagers, use the default floor. To get the default floor back for a polar
+imager, or to use another floor, add a section like this one to the
+enhancement configuration file of the sensor (eg
+``$SATPY_CONFIG_PATH/enhancements/viirs.yaml``)::
+
+    enhancements:
+      true_color_polar:
+        sensor: viirs
+        standard_name: true_color
+        operations:
+          - name: cira_stretch
+            method: !!python/name:satpy.enhancements.contrast.cira_stretch
+            kwargs: {floor: 0.0223}
+
+See :func:`satpy.enhancements.contrast.cira_stretch` for more information.
+
 reinhard_to_srgb
 ^^^^^^^^^^^^^^^^
 
